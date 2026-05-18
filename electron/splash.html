@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0E0C09;
+      color: #fff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: #4F46E5;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    .status {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 16px;
+      height: 16px;
+    }
+    .bar-wrap {
+      width: 200px;
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #4F46E5;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .version {
+      position: absolute;
+      bottom: 20px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
+        <path d="M12 2L3 7l9 5 9-5-9-5z"/>
+        <path d="M3 12l9 5 9-5"/>
+        <path d="M3 17l9 5 9-5"/>
+      </svg>
+    </div>
+    <span class="logo-name">Lexio</span>
+  </div>
+  <div class="status" id="status">Iniciando serviços...</div>
+  <div class="bar-wrap">
+    <div class="bar-fill" id="bar"></div>
+  </div>
+  <div class="version">v1.0.0</div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    ipcRenderer.on('splash-status', (_, { message, progress }) => {
+      document.getElementById('status').textContent = message;
+      document.getElementById('bar').style.width = progress + '%';
+    });
+  </script>
+</body>
+</html>

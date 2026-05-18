@@ -1,0 +1,53 @@
+{
+  "name": "lexio-desktop",
+  "version": "1.0.0",
+  "description": "Lexio — Legal AI Platform (Desktop)",
+  "main": "main.js",
+  "scripts": {
+    "start":          "electron . --dev",
+    "build":          "node ../scripts/build.js",
+    "pack":           "electron-builder build --dir --x64"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron":         "^29.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId":       "com.lexio.desktop",
+    "productName": "Lexio",
+    "copyright":   "© 2026 Lexio Legal Systems Ltda.",
+    "directories": {
+      "output": "../dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/.next/standalone",
+        "to":   "frontend/standalone",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../backend",
+        "to":   "backend",
+        "filter": ["**/*", "!**/__pycache__/**", "!**/*.pyc", "!venv/**", "!*.db"]
+      }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "requestedExecutionLevel": "requireAdministrator",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick":                false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut":   true,
+      "createStartMenuShortcut": true,
+      "shortcutName":            "Lexio"
+    }
+  }
+}

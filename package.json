@@ -1,0 +1,12 @@
+{
+  "name": "lexio",
+  "version": "1.0.0",
+  "description": "Lexio — Legal AI Platform",
+  "private": true,
+  "scripts": {
+    "dev":           "cd electron && npm start -- --dev",
+    "build":         "cd frontend && npm run build && cd ../electron && npm run build",
+    "setup":         "node scripts/setup.js",
+    "install:all":   "cd frontend && npm install && cd ../electron && npm install"
+  }
+}
